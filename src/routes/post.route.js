@@ -1,7 +1,7 @@
 const express = require('express')
 const authmiddleware = require('../middleware/auth.middleware')
 const multer = require('multer')
-const createpostcontroller = require('../controller/post.controller')
+const {createpostcontroller} = require('../controller/post.controller')
 
 
 
