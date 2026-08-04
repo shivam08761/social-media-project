@@ -1,7 +1,10 @@
 const { GoogleGenAI } = require( "@google/genai");
 
 const ai = new GoogleGenAI({
+
     apiKey: process.env.Google_API_KEY
+
+
 });
 
 
@@ -21,9 +24,8 @@ const interaction = await ai.interactions.create({
             mime_type: "image/jpeg"
         }
     ],
-    
-    config: {
-       systemInstructions: 
+
+    system_instruction:
        `You are a helpful assistant that generates captions for images.
        create a caption for the image provided. The caption should be concise, descriptive, and engaging.
        accurately describe the content of the image, including any relevant details or context.
@@ -32,10 +34,9 @@ const interaction = await ai.interactions.create({
        Avoid using generic phrases or clichés. Instead, focus on creating a unique and original caption that captures the essence of the image.
        Ensure that the caption is grammatically correct and free of spelling errors.
        The caption should be appropriate for all audiences and should not contain any offensive or inappropriate language.
-       Provide a single caption in your response without any additional text or explanations.`
-
-
-    }
+       Provide a single caption in your response without any additional text or explanations.
+       use hashtag in the caption.
+       caption will be in tapori language and short and concise`
 
 });
        return interaction.output_text
@@ -44,3 +45,4 @@ const interaction = await ai.interactions.create({
 
 
 module.exports = generateCaption
+

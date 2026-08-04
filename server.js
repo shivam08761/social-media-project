@@ -1,10 +1,10 @@
 require('dotenv').config()
 const express = require('express')
 const app = require('./src/app')
-const connectToDB = require('./src/db/db')
+const ConnectToDB = require('./src/db/db')
 
 
-connectToDB()
+ConnectToDB()
 
 
 app.listen(3000,()=>{
